@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Sidequest is a place to find your people, build a server, and get in the game.">
+  <meta property="og:title" content="Sidequest — your squad, together">
+  <meta property="og:description" content="Make a server, find your gaming community, and bring your squad together.">
+  <meta property="og:type" content="website">
+  <title>Sidequest — your squad, together</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section class="auth-screen" id="emailScreen">
+    <div class="auth-top"><a class="lobby-brand" href="#"><span class="brand-glyph"><i></i><i></i><i></i><i></i></span><span>Sidequest</span></a><span class="auth-top-note">A home for your people</span></div>
+    <div class="auth-grid">
+      <div class="auth-card">
+        <div class="eyebrow">WELCOME IN</div>
+        <h1>Your squad.<br><span>Your server.</span></h1>
+        <p class="auth-copy">Find your squad, organize game nights, and build a home for your community.</p>
+        <form id="emailForm" class="auth-form">
+          <label for="emailInput">Email address</label>
+          <input id="emailInput" name="email" type="email" autocomplete="email" placeholder="name@yourmail.com" required>
+          <button class="primary-button" type="submit">Email me a sign-in code <span>→</span></button>
+        </form>
+        <p class="auth-footnote" id="authStatus">Passwordless sign-in. We’ll email a one-time code to confirm it’s you.</p>
+        <section class="launch-notice" id="launchNotice" aria-live="polite" hidden>
+          <strong id="launchNoticeTitle">Connect Sidequest</strong>
+          <p id="launchNoticeCopy"></p>
+          <div class="launch-notice-actions"><a href="README.md">Deployment guide</a><a href="supabase_schema.sql">Database setup SQL</a></div>
+        </section>
+        <div class="auth-signup-prompt">New to Sidequest? <button type="button" data-action="open-signup">Create an account</button></div>
+      </div>
+      <div class="auth-showcase">
+        <div class="showcase-orbit orbit-one"></div><div class="showcase-orbit orbit-two"></div>
+        <div class="showcase-copy"><div class="eyebrow">YOUR NEXT GAME NIGHT STARTS HERE</div><h2>Make room<br>for the good stuff.</h2><p>Game chats, shared plans, and the people you want around.</p></div>
+        <div class="showcase-window">
+          <div class="showcase-window-head"><span class="showcase-dots"><i></i><i></i><i></i></span><span>THE LAST CHECKPOINT</span><span class="live-mark">PREVIEW</span></div>
+          <div class="showcase-message"><span class="demo-avatar avatar-purple">J</span><div><strong>jules</strong><small>Anyone running a co-op tonight?</small></div></div>
+          <div class="showcase-message"><span class="demo-avatar avatar-green">M</span><div><strong>miko</strong><small>I’m in. Starting a party at 8 🎮</small></div></div>
+          <div class="showcase-voice"><span class="voice-wave">◖)))</span><span><strong>Late night lobby</strong><small>4 friends in voice</small></span><span class="join-mini">JOIN</span></div>
+        </div>
+        <div class="showcase-caption"><span class="caption-line"></span>GOOD PEOPLE. GOOD GAMES. YOUR CALL.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="app-shell" id="appShell" hidden>
+    <aside class="server-rail" aria-label="Servers and navigation">
+      <button class="rail-home active" data-page="home" title="Home" aria-label="Home"><span class="brand-glyph"><i></i><i></i><i></i><i></i></span></button>
+      <div class="rail-rule"></div>
+      <div class="server-stack" id="serverStack" aria-label="Your servers"></div>
+      <button class="server-add" data-action="create-server" title="Add a server" aria-label="Add a server">+</button>
+      <button class="server-discover" data-page="discover" title="Discover servers" aria-label="Discover servers">⌕</button>
+      <div class="rail-spacer"></div>
+      <button class="rail-tool" data-page="friends" title="Friends and messages" aria-label="Friends and messages"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6M23 11h-6"/></svg><i class="rail-notice"></i></button>
+      <button class="rail-tool" data-page="party" title="Squad finder" aria-label="Squad finder"><svg viewBox="0 0 24 24"><path d="M6 12h4m-2-2v4M16 11h.01M18 13h.01"/><path d="M7 6h10a4 4 0 0 1 3.8 2.8l1 3.2a3 3 0 0 1-4.7 3.3L14 13h-4l-3.1 3.3A3 3 0 0 1 2.2 13l1-4A4 4 0 0 1 7 6Z"/></svg></button>
+      <button class="user-chip" id="userMenu" title="Your profile"><span class="user-avatar" id="railAvatar">P</span><i class="online-dot"></i></button>
+    </aside>
+
+    <aside class="channel-sidebar" id="channelSidebar" aria-label="Server channels">
+      <div class="server-heading"><button id="serverMenuButton" class="server-menu-button"><span class="server-heading-icon" id="serverHeadingIcon">+</span><span><strong id="serverHeadingName">Select a server</strong><small id="serverHeadingGame">Nothing here yet</small></span><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button><button class="sidebar-more" id="serverMoreButton" data-action="server-settings" aria-label="Server settings">···</button></div>
+      <div class="server-quick-actions" id="serverQuickActions"><button data-action="invite" class="quick-action"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6M23 11h-6"/></svg>Invite friends</button><button data-action="share-server" class="quick-action"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg>Share server</button></div>
+      <div class="channel-list" id="channelList"></div>
+      <div class="server-status-bar"><span id="onlineCount">Members</span><button class="members-shortcut" data-action="toggle-members" title="Toggle member list"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5.5a3 3 0 0 1 0 5.8M18 14a5 5 0 0 1 3 4.6v1"/></svg></button></div>
+    </aside>
+
+    <main class="main-workspace" id="mainWorkspace">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open server channels"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <div class="topbar-title"><span class="topbar-hash" id="topbarHash">#</span><strong id="topbarTitle">lobby</strong><span class="topbar-topic" id="topbarTopic">General chat for the squad.</span></div>
+        <div class="topbar-actions">
+          <button class="topbar-icon" data-action="start-call" title="Start a call" aria-label="Start a call"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.3 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.7L7.2 10a16 16 0 0 0 6 6l1.6-1.8a2 2 0 0 1 1.7-.6l3 .5a2 2 0 0 1 1.5 2.8Z"/></svg></button>
+          <button class="topbar-icon" data-action="toggle-members" title="Show members" aria-label="Show members"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5.5a3 3 0 0 1 0 5.8M18 14a5 5 0 0 1 3 4.6v1"/></svg></button>
+          <button class="topbar-icon" data-action="fullscreen" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
+        </div>
+      </header>
+      <div class="stage" id="stage">
+        <section class="chat-layout" id="chatLayout">
+          <div class="chat-main">
+            <section class="chat-view" id="chatView">
+              <div class="chat-scroll" id="chatScroll"><div class="channel-intro" id="channelIntro"></div><div class="message-date"><span>MESSAGES</span></div><div class="messages" id="messages" aria-live="polite"></div></div>
+              <form class="message-composer" id="messageForm"><button class="composer-plus" type="button" data-action="attach" aria-label="File sharing setup">+</button><input id="messageInput" autocomplete="off" placeholder="Message #lobby" aria-label="Write a message"><button class="composer-gif" type="button" data-action="gif" aria-label="Add GIF">GIF</button><button class="composer-emoji" type="button" data-action="emoji" aria-label="Add emoji">☺</button><button class="composer-send" type="submit" aria-label="Send message"><svg viewBox="0 0 24 24"><path d="m21 3-7.5 18-3.7-7.8L2 9.5zM21 3 9.8 13.2"/></svg></button></form>
+              <div class="composer-note">Keep it friendly. Your friends are right here.</div>
+            </section>
+            <section class="voice-view" id="voiceView" hidden></section>
+            <section class="utility-view" id="utilityView" hidden></section>
+          </div>
+          <aside class="members-panel" id="membersPanel"><div class="members-heading"><strong>MEMBERS</strong><span id="memberTotal">0</span></div><div id="membersList"></div></aside>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="drawer-scrim" id="drawerScrim"></div>
+  <div class="channel-context-menu" id="channelContextMenu" role="menu" hidden><button data-context-action="edit">Edit channel</button><button data-context-action="duplicate">Duplicate channel</button><button data-context-action="copy">Copy channel link</button><div class="context-separator"></div><button class="danger-action" data-context-action="delete">Delete channel</button></div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <dialog class="modal" id="authDialog"><div class="modal-card auth-modal-card"><div class="modal-head"><div><span class="modal-eyebrow">SIDEQUEST ACCOUNT</span><h2 id="authDialogTitle">Create your account</h2></div><button class="modal-close" id="authModalClose" aria-label="Close">×</button></div><div class="modal-body" id="authDialogBody"></div></div></dialog>
+  <dialog class="modal" id="appModal"><div class="modal-card"><div class="modal-head"><div><span class="modal-eyebrow">SIDEQUEST</span><h2 id="modalTitle"></h2></div><button class="modal-close" id="modalClose" aria-label="Close">×</button></div><div class="modal-body" id="modalBody"></div></div></dialog>
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
